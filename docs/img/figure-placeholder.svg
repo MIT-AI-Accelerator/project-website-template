@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Placeholder for the project's representative figure">
+  <rect x="2" y="2" width="956" height="536" rx="12" fill="#f3f4f8" stroke="#9aa3c2" stroke-width="4" stroke-dasharray="16 12"/>
+  <g fill="none" stroke="#9aa3c2" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="400" y="150" width="160" height="120" rx="10"/>
+    <path d="M412 258l44-48 30 30 26-26 36 44"/>
+    <circle cx="444" cy="188" r="12"/>
+  </g>
+  <text x="480" y="340" text-anchor="middle" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#4a5380">Representative figure</text>
+  <text x="480" y="384" text-anchor="middle" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="22" fill="#6b7396">Replace docs/img/figure-placeholder.svg with your own image</text>
+</svg>

@@ -1,0 +1,41 @@
+# =============================================================================
+# EDIT THESE FOR YOUR PROJECT
+# =============================================================================
+site_name: Project Name
+site_description: One-sentence description of the project, used by search engines.
+# The public address of the finished site, with a trailing slash.
+site_url: https://example.mit.edu/
+
+# Pages shown in the navigation, in order. Each entry is "Label: file in docs/".
+# Remove a line (and its file) to drop a page; add a line to add one.
+nav:
+  - Home: index.md
+  - Team: team.md
+  - Data: data.md
+  - Publications: publications.md
+  # A navigation entry can also point to another website:
+  # - Challenges: https://example.mit.edu/challenges
+
+# =============================================================================
+# SHARED SETTINGS - normally the same for every DAF-MIT AI Accelerator project
+# =============================================================================
+copyright: >-
+  Copyright &copy; DAF-MIT AI Accelerator &middot;
+  <a href="https://accessibility.mit.edu">Accessibility</a>
+
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+
+extra:
+  # The header logo links to the DAF-MIT AI Accelerator site.
+  homepage: https://aia.mit.edu/
+  # Hide the "Made with Material for MkDocs" footer line.
+  generator: false
+
+markdown_extensions:
+  - attr_list      # button links: [Label](url){ .md-button }
+  - md_in_html     # figures with captions
+  - toc:
+      permalink: true

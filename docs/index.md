@@ -1,6 +1,4 @@
-# Project Name
-
-**A short subtitle that says what the project does, in one line**
+<h1 class="hero-title">Project Name<br><span class="hero-subtitle">A short subtitle that says what the project does, in one line</span></h1>
 
 [A DAF-MIT AI Accelerator Project](https://aia.mit.edu/)
 

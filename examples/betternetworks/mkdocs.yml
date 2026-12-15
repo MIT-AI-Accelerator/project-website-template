@@ -1,0 +1,21 @@
+# Worked example: the Better Networks site (betternetworks.mit.edu) built with
+# this template. Everything not listed here is inherited from the template's
+# mkdocs.yml at the repository root, so this file shows exactly what a project
+# changes: the name, description, URL, and nav.
+#
+# Preview from the repository root with:
+#   uv run mkdocs serve -f examples/betternetworks/mkdocs.yml
+INHERIT: ../../mkdocs.yml
+
+site_name: Better Networks
+site_description: Better Networks via AI Enabled Hierarchical Connection Science
+site_url: https://betternetworks.mit.edu/
+
+nav:
+  - Home: index.md
+  - Team: team.md
+  - Challenges: https://graphchallenge.mit.edu/challenges
+  - Data: data.md
+  - Tech Transitions: tech-transitions.md
+  - Publications: publications.md
+  - Education: education.md

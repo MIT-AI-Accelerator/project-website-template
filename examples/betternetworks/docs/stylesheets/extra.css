@@ -1,0 +1,26 @@
+/* Small style additions shared by every project site. The theme itself is
+   untouched; override more here if a project needs it. */
+
+/* Landing-page title: a large project name with a smaller tagline beneath,
+   as on betternetworks.mit.edu. Used by the <h1 class="hero-title"> in
+   docs/index.md. */
+.md-typeset h1.hero-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--md-default-fg-color);
+  margin-bottom: 0.6em;
+}
+
+.md-typeset .hero-subtitle {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0.25em;
+}
+
+/* Keep images inside the content column. */
+.md-typeset img {
+  max-width: 100%;
+}

@@ -13,6 +13,11 @@ nav:
   - Team: team.md
   - Data: data.md
   - Publications: publications.md
+  # Optional pages, included in the template but off by default. Uncomment
+  # a line to show the page; delete the file in docs/ if the project never
+  # needs it.
+  # - Education: education.md
+  # - Tech Transitions: tech-transitions.md
   # A navigation entry can also point to another website:
   # - Challenges: https://example.mit.edu/challenges
 
@@ -27,6 +32,9 @@ theme:
   name: material
   logo: assets/logo.png
   favicon: assets/favicon.png
+
+extra_css:
+  - stylesheets/extra.css
 
 extra:
   # The header logo links to the DAF-MIT AI Accelerator site.

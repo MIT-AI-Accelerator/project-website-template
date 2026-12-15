@@ -1,0 +1,15 @@
+# Builds the site on pull requests so broken links and Markdown are caught
+# before they reach main. Does not deploy.
+name: Check site builds
+
+on:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run mkdocs build --strict
+      - run: uv run mkdocs build --strict -f examples/betternetworks/mkdocs.yml

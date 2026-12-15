@@ -1,10 +1,21 @@
-# Project website template
+# DAF-MIT AI Accelerator project websites
 
-A template for DAF-MIT AI Accelerator project websites, modelled on
-[betternetworks.mit.edu](https://betternetworks.mit.edu/). It is a
-[MkDocs](https://www.mkdocs.org/) site using the
-[Material](https://squidfunk.github.io/mkdocs-material/) theme: pages are plain
-Markdown files in `docs/`.
+One repository, one GitHub Pages site, many project websites. Each project is a
+folder under `projects/` holding plain Markdown pages; a landing page at the
+top of the site links to every project. Push to `main` and GitHub Actions
+rebuilds and publishes everything.
+
+Live site: <https://mit-ai-accelerator.github.io/project-website-template/>
+
+| Path on the site | Comes from |
+|---|---|
+| `/` | `landing/`, a directory of projects generated at build time |
+| `/betternetworks/` | `projects/betternetworks/`, the [Better Networks](https://betternetworks.mit.edu/) site |
+| `/fastai/` | `projects/fastai/`, the Fast AI site |
+| `/<slug>/` | `projects/<slug>/`, any project you add |
+
+Built with [MkDocs](https://www.mkdocs.org/) and the
+[Material](https://squidfunk.github.io/mkdocs-material/) theme.
 
 ## Requirements
 
@@ -12,72 +23,85 @@ Only [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs
 the pinned versions from `uv.lock` into a local `.venv/` the first time you run
 a command.
 
-## Preview and build
+## Adding a project
 
-```sh
-uv run mkdocs serve    # live preview at http://127.0.0.1:8000
-uv run mkdocs build    # writes the finished site to site/
-```
+1. Create the folder from the blank template pages:
 
-Publish by copying the contents of `site/` to your web host, or let GitHub
-Pages do it (see below).
+   ```sh
+   scripts/new_project.sh my-project "My Project"
+   ```
 
-## Worked example
+   The slug (`my-project`) becomes the folder name and the URL path.
 
-`examples/betternetworks/` is the [Better Networks](https://betternetworks.mit.edu/)
-site rebuilt on this template, so you can see every page filled in. Its
-`mkdocs.yml` inherits the shared settings from the root and overrides only
-the name, description, URL, and nav. Preview it with:
+2. In `projects/my-project/mkdocs.yml`, set `site_description` and the `nav`
+   list. Everything else is inherited from the root `mkdocs.yml`.
 
-```sh
-uv run mkdocs serve -f examples/betternetworks/mkdocs.yml
-```
-
-## Starting a new site
-
-1. Copy this folder and rename it for your project.
-2. In `mkdocs.yml`, edit the block marked **EDIT THESE FOR YOUR PROJECT**:
-   `site_name`, `site_description`, `site_url`, and the `nav` list.
-3. Replace `docs/img/figure-placeholder.svg` with your own figure and update the
-   reference in `docs/index.md`.
-4. Replace the italic placeholder text on each page:
+3. Replace the italic placeholder text in `projects/my-project/docs/`:
 
    | File | Page |
    |---|---|
-   | `docs/index.md` | Landing page: title, subtitle, figure, overview |
-   | `docs/team.md` | People and partner organizations |
-   | `docs/data.md` | Datasets, with download or request-access buttons |
-   | `docs/publications.md` | Papers by year, plus talks and videos |
-   | `docs/education.md` | Optional: videos, courses, tutorials |
-   | `docs/tech-transitions.md` | Optional: open source, standards, adopters |
+   | `index.md` | Landing page: title, subtitle, figure, overview |
+   | `team.md` | People and partner organizations |
+   | `data.md` | Datasets, with download or request-access buttons |
+   | `publications.md` | Papers by year, plus talks and videos |
 
-   The two optional pages are commented out in `nav`; uncomment a line to
-   show the page, or delete the file if the project never needs it.
+   Optional pages `education.md` and `tech-transitions.md` can be copied from
+   `docs/` and added to `nav`. Look at `projects/betternetworks/` and
+   `projects/fastai/` for filled-in examples.
 
-5. To drop a page, delete its file and its line in `nav`. To add one, create a
-   Markdown file in `docs/` and add a line to `nav`.
+4. Preview the one project while editing:
 
-The header logo, favicon, footer, and theme are shared across projects and
-normally need no changes. The logo files are in `docs/assets/`. The large
-title and tagline on the landing page come from `docs/stylesheets/extra.css`;
-add any further project styling there.
+   ```sh
+   uv run mkdocs serve -f projects/my-project/mkdocs.yml
+   ```
 
-## Publishing with GitHub Pages
+5. Open a pull request. The check workflow builds every site; once merged to
+   `main`, the deploy workflow publishes it and the landing page picks the new
+   project up automatically.
 
-The workflows in `.github/workflows/` build the site with `mkdocs build --strict`
-on every pull request and publish it to GitHub Pages on every push to `main`.
-To turn publishing on for a new repository:
+## Previewing the whole site
 
-1. In the repository, open **Settings → Pages → Build and deployment** and set
-   **Source** to **GitHub Actions**.
-2. Set `site_url` in `mkdocs.yml` to `https://<org>.github.io/<repo>/`.
-3. Push to `main`. The site is live about a minute later.
+```sh
+uv run python scripts/build_site.py --serve
+```
 
-For a custom domain such as `project.mit.edu`, add a `docs/CNAME` file
-containing the domain, set `site_url` to match, and point the domain's DNS at
-GitHub Pages following the
-[GitHub documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
-Projects hosted elsewhere can delete `deploy.yml` and keep `check.yml`.
+builds the landing page and every project into `site/` and serves it at
+<http://127.0.0.1:8000/>, laid out exactly as on GitHub Pages.
+
+## Publishing
+
+The workflows in `.github/workflows/` run `scripts/build_site.py` and publish
+`site/` to GitHub Pages on every push to `main`. One-time setup: in the
+repository, open **Settings → Pages → Build and deployment** and set
+**Source** to **GitHub Actions**.
+
+To test a branch before merging, run the "Deploy site to GitHub Pages"
+workflow from the Actions tab with that branch selected. It replaces the live
+site until the next push to `main`.
+
+If a project later gets its own domain (as Better Networks has), copy its
+folder to a repository of its own, set `site_url`, and add a `docs/CNAME`
+file; the template works standalone too.
+
+## Layout
+
+```
+mkdocs.yml               shared settings every project inherits; the "EDIT THESE"
+                         block holds placeholders used only by the blank template
+docs/                    blank template pages, copied by scripts/new_project.sh
+projects/<slug>/         one project site: mkdocs.yml (name, description, nav)
+                         and docs/ with its pages, images, and a copy of the
+                         shared assets/ and stylesheets/
+landing/                 the top-level directory page; its index.md is generated
+scripts/build_site.py    builds landing + all projects into site/
+scripts/new_project.sh   scaffolds a new project folder
+.github/workflows/       check on pull requests, deploy on push to main
+```
+
+The header logo, favicon, footer, and theme are shared and normally need no
+changes. The logo files live in `docs/assets/` and are copied into each
+project. The landing-page title and tagline style comes from
+`docs/stylesheets/extra.css`.
 
 ## Updating MkDocs
 

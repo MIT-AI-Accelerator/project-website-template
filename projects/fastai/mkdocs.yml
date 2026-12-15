@@ -1,0 +1,19 @@
+# Fast AI project site. Everything not listed here is inherited from the
+# template's mkdocs.yml at the repository root.
+#
+# Preview from the repository root with:
+#   uv run mkdocs serve -f projects/fastai/mkdocs.yml
+INHERIT: ../../mkdocs.yml
+
+site_name: Fast AI
+site_description: Fast AI, a DAF-MIT AI Accelerator project on datacenter and edge computing. High performance plus quick development for AI on legacy and modern hardware.
+site_url: https://mit-ai-accelerator.github.io/project-website-template/fastai/
+
+nav:
+  - Home: index.md
+  - Team: team.md
+  - Datacenter Challenge: https://dcc.mit.edu
+  - Data: data.md
+  - Tech Transitions: tech-transitions.md
+  - Publications: publications.md
+  - Education: education.md

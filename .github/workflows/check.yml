@@ -1,5 +1,5 @@
-# Builds the site on pull requests so broken links and Markdown are caught
-# before they reach main. Does not deploy.
+# Builds the landing page and every project site on pull requests so broken
+# links and Markdown are caught before they reach main. Does not deploy.
 name: Check site builds
 
 on:
@@ -11,5 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv run mkdocs build --strict
-      - run: uv run mkdocs build --strict -f examples/betternetworks/mkdocs.yml
+      - run: uv run python scripts/build_site.py
+      - name: Check the blank template still builds
+        run: uv run mkdocs build --strict -d /tmp/template-site

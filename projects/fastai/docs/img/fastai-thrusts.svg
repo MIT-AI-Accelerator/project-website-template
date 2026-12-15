@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Fast AI equals high performance plus quick development: a compute thrust of high performance code, swift development, and speedy deployment, and a data thrust of agile data, rapid feedback, and timely response, both feeding the Datacenter Challenge.">
+  <style>
+    .t { font-family: Roboto, Helvetica, Arial, sans-serif; }
+    .h { font-size: 30px; font-weight: 700; fill: #1a237e; }
+    .s { font-size: 17px; fill: #3c4a66; }
+    .col { font-size: 22px; font-weight: 700; fill: #ffffff; }
+    .box { font-size: 18px; font-weight: 500; fill: #1f2a44; }
+    .sub { font-size: 13px; fill: #4d5b7a; }
+    .foot { font-size: 19px; font-weight: 700; fill: #ffffff; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" rx="12" fill="#f5f6fa"/>
+  <text class="t h" x="480" y="48" text-anchor="middle">Fast AI = High Performance + Quick Development</text>
+  <text class="t s" x="480" y="76" text-anchor="middle">Enabling technologies for AI data and compute on legacy and modern hardware</text>
+
+  <!-- Compute column -->
+  <rect x="60" y="104" width="400" height="48" rx="8" fill="#3f51b5"/>
+  <text class="t col" x="260" y="136" text-anchor="middle">Fast AI: Compute</text>
+  <rect x="60" y="166" width="400" height="66" rx="8" fill="#ffffff" stroke="#c5cae9" stroke-width="2"/>
+  <text class="t box" x="80" y="193">High Performance Code</text>
+  <text class="t sub" x="80" y="216">Parallel languages, compilers, and runtimes (OpenCilk, Tapir)</text>
+  <rect x="60" y="244" width="400" height="66" rx="8" fill="#ffffff" stroke="#c5cae9" stroke-width="2"/>
+  <text class="t box" x="80" y="271">Swift Development</text>
+  <text class="t sub" x="80" y="294">Tools that make fast AI code easy to write (TapirXLA, Enzyme)</text>
+  <rect x="60" y="322" width="400" height="66" rx="8" fill="#ffffff" stroke="#c5cae9" stroke-width="2"/>
+  <text class="t box" x="80" y="349">Speedy Deployment</text>
+  <text class="t sub" x="80" y="372">Scalable interactive supercomputing and distributed training</text>
+
+  <!-- Data column -->
+  <rect x="500" y="104" width="400" height="48" rx="8" fill="#303f9f"/>
+  <text class="t col" x="700" y="136" text-anchor="middle">Fast AI: Data</text>
+  <rect x="500" y="166" width="400" height="66" rx="8" fill="#ffffff" stroke="#c5cae9" stroke-width="2"/>
+  <text class="t box" x="520" y="193">Agile Data</text>
+  <text class="t sub" x="520" y="216">ML-enhanced data lakes, learned indexes, and polystores</text>
+  <rect x="500" y="244" width="400" height="66" rx="8" fill="#ffffff" stroke="#c5cae9" stroke-width="2"/>
+  <text class="t box" x="520" y="271">Rapid Feedback</text>
+  <text class="t sub" x="520" y="294">Learned data discovery, cleaning, and integration (DICE, Data Civilizer)</text>
+  <rect x="500" y="322" width="400" height="66" rx="8" fill="#ffffff" stroke="#c5cae9" stroke-width="2"/>
+  <text class="t box" x="520" y="349">Timely Response</text>
+  <text class="t sub" x="520" y="372">Outlier detection and prediction over complex event streams</text>
+
+  <!-- Arrows down to challenge -->
+  <path d="M260 388 v22" stroke="#7986cb" stroke-width="3" fill="none"/>
+  <path d="M700 388 v22" stroke="#7986cb" stroke-width="3" fill="none"/>
+  <path d="M252 404 l8 10 l8 -10" stroke="#7986cb" stroke-width="3" fill="none"/>
+  <path d="M692 404 l8 10 l8 -10" stroke="#7986cb" stroke-width="3" fill="none"/>
+
+  <!-- Challenge bar -->
+  <rect x="60" y="420" width="840" height="60" rx="8" fill="#1a237e"/>
+  <text class="t foot" x="480" y="446" text-anchor="middle">Datacenter Challenge</text>
+  <text class="t" x="480" y="468" text-anchor="middle" font-size="14" fill="#c5cae9">Air Force relevant workloads, datasets, and instrumentation, open to the wider AI community</text>
+</svg>
